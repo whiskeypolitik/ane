@@ -26,27 +26,32 @@ mod ane_performance_stats;
 mod ane_request;
 pub(crate) mod client;
 mod error;
+mod executable;
 pub mod graph;
 pub mod io_surface;
-mod executable;
-pub mod ops;
-pub(crate) mod request;
 pub mod neon_convert;
+pub mod ops;
+mod perf_stats;
+pub(crate) mod request;
 mod tensor_data;
 
 pub use error::Error;
-pub use graph::{Convolution2dDescriptor, ConvolutionTranspose2dDescriptor, Graph, Tensor, MIN_SPATIAL_WIDTH};
-pub use io_surface::IOSurfaceExt;
 pub use executable::Executable;
+pub use graph::{
+    Convolution2dDescriptor, ConvolutionTranspose2dDescriptor, Graph, Tensor, MIN_SPATIAL_WIDTH,
+};
+pub use io_surface::IOSurfaceExt;
 pub use objc2_foundation::NSQualityOfService;
 pub use ops::{
-    ActivationOp, ActivationMode, ConcatOp, ConstantOp, ConvOp, DeconvOp,
-    ElementwiseOp, ElementwiseOpType, FlattenOp, InnerProductOp, InstanceNormOp,
-    Op, MatmulOp, PadFillMode, PadMode, PaddingOp, PoolType, PoolingOp, ReductionOp,
-    ReductionMode, ReshapeOp, ScalarOp, ScalarOpType, Shape, SliceBySizeOp,
-    SoftmaxOp, TransposeOp,
+    ActivationMode, ActivationOp, ConcatOp, ConstantOp, ConvOp, DeconvOp, ElementwiseOp,
+    ElementwiseOpType, FlattenOp, InnerProductOp, InstanceNormOp, MatmulOp, Op, PadFillMode,
+    PadMode, PaddingOp, PoolType, PoolingOp, ReductionMode, ReductionOp, ReshapeOp, ScalarOp,
+    ScalarOpType, Shape, SliceBySizeOp, SoftmaxOp, TransposeOp,
 };
-pub use tensor_data::{LockedSlice, LockedSliceMut, TensorData};
+pub use perf_stats::PerfStats;
+pub use tensor_data::{
+    LockedF16BitsSlice, LockedF16BitsSliceMut, LockedSlice, LockedSliceMut, TensorData,
+};
 
 /// Convert f32 values to IEEE 754 fp16 bytes (2 bytes per element, little-endian).
 pub fn f32_to_fp16_bytes(values: &[f32]) -> Box<[u8]> {

@@ -40,11 +40,7 @@ fn nsdata_on_surface(data: &[u8]) -> (Retained<NSData>, Retained<IOSurface>) {
     let surface = IOSurface::with_byte_count(data.len());
     surface.write_bytes(data);
     let nsdata = unsafe {
-        NSData::dataWithBytesNoCopy_length_freeWhenDone(
-            surface.baseAddress(),
-            data.len(),
-            false,
-        )
+        NSData::dataWithBytesNoCopy_length_freeWhenDone(surface.baseAddress(), data.len(), false)
     };
     (nsdata, surface)
 }
@@ -69,10 +65,7 @@ pub(crate) fn compile_network(
         _weight_surface = Some(weight_surface);
         let offset = NSNumber::new_u64(0);
         let entry: Retained<NSDictionary<NSString, AnyObject>> = NSDictionary::from_slices(
-            &[
-                &*NSString::from_str("offset"),
-                &*NSString::from_str("data"),
-            ],
+            &[&*NSString::from_str("offset"), &*NSString::from_str("data")],
             &[
                 offset.as_ref() as &AnyObject,
                 weight_data.as_ref() as &AnyObject,
@@ -112,5 +105,7 @@ pub(crate) fn compile_network(
         cached_request: std::cell::UnsafeCell::new(None),
         stats_request: std::cell::UnsafeCell::new(None),
         perf_stats: std::cell::UnsafeCell::new(None),
+        detailed_stats_request: std::cell::UnsafeCell::new(None),
+        detailed_perf_stats: std::cell::UnsafeCell::new(None),
     })
 }
